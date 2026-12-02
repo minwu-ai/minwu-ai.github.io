@@ -14,6 +14,7 @@ import os
 import re
 import html
 import shutil
+import struct
 import datetime
 from pathlib import Path
 
@@ -325,6 +326,42 @@ def render_markdown(text):
     return out
 
 
+def image_dimensions(path):
+    """(width, height) read from a PNG/JPEG file's own header, or None if it
+    can't be determined. No image library needed -- just the file's magic
+    bytes -- so this costs nothing to run on every build."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(32)
+            if head[:8] == b"\x89PNG\r\n\x1a\n":
+                w, h = struct.unpack(">II", head[16:24])
+                return w, h
+            if head[:2] == b"\xff\xd8":
+                f.seek(2)
+                while True:
+                    marker = f.read(2)
+                    if len(marker) < 2 or marker[0] != 0xFF:
+                        return None
+                    if marker[1] in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7,
+                                      0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                        f.read(3)
+                        h, w = struct.unpack(">HH", f.read(4))
+                        return w, h
+                    seg_len = struct.unpack(">H", f.read(2))[0]
+                    f.seek(seg_len - 2, 1)
+    except (OSError, struct.error):
+        pass
+    return None
+
+
+# A cover this wide relative to its height is almost certainly an editorial
+# banner with text baked in (this site's generated covers run ~1672x941,
+# ratio ~1.78) rather than a photo -- cropping it to the 3:2 default would
+# cut off the title. Real camera photos used as covers run ~1.33 (4:3) or
+# narrower, well under this line.
+BANNER_ASPECT_RATIO = 1.6
+
+
 def load_posts():
     posts = []
     for path in sorted(POSTS_DIR.rglob("*.md")):   # rglob: posts/ or posts/<state>/
@@ -354,12 +391,19 @@ def load_posts():
         # "Illustration:" alone (the placeholder prefix) isn't a real caption
         if cover_alt.rstrip(": ").strip().lower() in ("illustration", ""):
             cover_alt = ""
+        cover_fit = str(post.get("cover_fit", "")).strip()
+        # Auto-detect banner-style covers so cropping them to 3:2 never cuts
+        # off baked-in text -- only when the post hasn't set cover_fit itself.
+        if cover and not cover_fit:
+            dims = image_dimensions(ASSETS_DIR / Path(cover).name)
+            if dims and dims[1] and dims[0] / dims[1] >= BANNER_ASPECT_RATIO:
+                cover_fit = "full"
         body_html = render_markdown(post.content)
         posts.append({
             "title": title, "date": date, "date_str": date.strftime("%b %d, %Y"),
             "slug": slug, "excerpt": excerpt, "tags": tags, "takeaway": takeaway,
             "cover": cover, "cover_alt": cover_alt,
-            "cover_fit": str(post.get("cover_fit", "")).strip(),
+            "cover_fit": cover_fit,
             "body_html": body_html,
         })
     posts.sort(key=lambda p: p["date"], reverse=True)
