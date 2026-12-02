@@ -1,4 +1,3 @@
-
 ---
 title: "A Finnish Lab Just Reproduced a Hidden Coordination Mechanism Behind the OpenAI/Hugging Face Incident"
 date: 2026-11-30
