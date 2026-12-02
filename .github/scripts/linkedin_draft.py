@@ -8,9 +8,14 @@ LinkedIn directly.
 The draft pulls in: the post's own excerpt, up to two external source links
 found in the body, a short bullet summary of the first table if the post has
 one (LinkedIn doesn't render markdown tables), a pointer to the full piece if
-it has a mermaid diagram instead, and a note if this post links back to an
+it has a mermaid diagram instead, a note if this post links back to an
 earlier post that already got a LinkedIn draft (so you can reference that
-earlier LinkedIn post).
+earlier LinkedIn post), and a suggested image to attach -- one already
+embedded in the post body, never the post's own cover art (readers would
+have already seen that as the link preview).
+
+Each issue also gets a `linkedin-draft` label, so it's easy to filter to
+regardless of how email delivers it.
 
 Runs inside GitHub Actions. Uses only the standard library plus python-frontmatter.
 Expects:
@@ -21,6 +26,7 @@ Expects:
 import os
 import re
 import json
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -75,6 +81,23 @@ def external_links(body, limit=2):
         if len(links) >= limit:
             break
     return links
+
+
+def inline_images(body, cover, limit=2):
+    """Images referenced inside the post body, excluding the cover itself --
+    a more useful LinkedIn attachment than the banner readers would already
+    have seen as the link preview."""
+    cover_name = Path(cover).name if cover else None
+    seen_paths = set()
+    images = []
+    for alt, path in re.findall(r"!\[([^\]]*)\]\(([^)]+)\)", body):
+        if (cover_name and Path(path).name == cover_name) or path in seen_paths:
+            continue
+        seen_paths.add(path)
+        images.append((alt, path))
+        if len(images) >= limit:
+            break
+    return images
 
 
 def internal_links(body):
@@ -132,22 +155,37 @@ def draft_text(slug, post):
     return "\n".join(lines)
 
 
-def open_issue(title, body):
+def _api_request(path, payload, method="POST"):
     repo = os.environ["GITHUB_REPOSITORY"]
     token = os.environ["GH_TOKEN"]
-    payload = {
-        "title": title,
-        "body": body,
-        "assignees": [os.environ.get("REVIEW_ASSIGNEE", "minw0607")],
-    }
     req = urllib.request.Request(
-        f"https://api.github.com/repos/{repo}/issues",
-        data=json.dumps(payload).encode(), method="POST",
+        f"https://api.github.com/repos/{repo}/{path}",
+        data=json.dumps(payload).encode(), method=method,
     )
     req.add_header("Authorization", f"token {token}")
     req.add_header("Accept", "application/vnd.github+json")
     with urllib.request.urlopen(req) as r:
         return json.load(r)
+
+
+def ensure_label(name, color, description):
+    """Idempotent: a 422 here just means the label already exists."""
+    try:
+        _api_request("labels", {"name": name, "color": color, "description": description})
+    except urllib.error.HTTPError as e:
+        if e.code != 422:
+            raise
+
+
+def open_issue(title, body, labels=None):
+    payload = {
+        "title": title,
+        "body": body,
+        "assignees": [os.environ.get("REVIEW_ASSIGNEE", "minw0607")],
+    }
+    if labels:
+        payload["labels"] = labels
+    return _api_request("issues", payload)
 
 
 def load_state():
@@ -178,6 +216,8 @@ def main():
         print("No newly published posts since last run.")
         return
 
+    ensure_label("linkedin-draft", "0A66C2", "A drafted LinkedIn post awaiting your review")
+
     for slug in new_slugs:
         post = current[slug]
         related_issue_url = None
@@ -191,15 +231,28 @@ def main():
         title = post["title"]
         issue_title = f"\U0001F517 LinkedIn draft — {title[:80]}"
         notes = []
-        if post["cover"]:
-            notes.append(f"\U0001F4CE Suggested image to attach: {SITE_URL}{post['cover']}")
+        images = inline_images(post["body"], post["cover"])
+        if images:
+            lines_img = []
+            for alt, path in images:
+                url = path if path.startswith("http") else f"{SITE_URL}{path}"
+                lines_img.append(f"- {url}" + (f" — {alt}" if alt else ""))
+            notes.append(
+                "\U0001F4F7 Suggested visual to attach (from inside the post, not its "
+                "cover):\n" + "\n".join(lines_img)
+            )
+        else:
+            notes.append(
+                "\U0001F4F7 No image inside this post besides its cover — attach one "
+                "yourself, or post text-only."
+            )
         if related_issue_url:
             notes.append(
                 f"\U0001F517 This post links back to an earlier one you already drafted "
                 f"for LinkedIn: {related_issue_url} — consider referencing that post "
                 "if it still fits."
             )
-        notes_md = ("\n" + "\n".join(notes) + "\n") if notes else ""
+        notes_md = ("\n" + "\n\n".join(notes) + "\n") if notes else ""
         body_md = (
             f"**Post:** [{title}]({SITE_URL}/{slug}/)\n\n"
             f"Draft below ({word_count} words) — edit as needed, then post it to LinkedIn "
@@ -209,7 +262,7 @@ def main():
             f"{text}\n\n"
             "---\n"
         )
-        issue = open_issue(issue_title, body_md)
+        issue = open_issue(issue_title, body_md, labels=["linkedin-draft"])
         print(f"Opened #{issue['number']}: {issue['html_url']} ({word_count} words)")
         state[slug] = {"date": post["date"], "issue_url": issue["html_url"]}
 
