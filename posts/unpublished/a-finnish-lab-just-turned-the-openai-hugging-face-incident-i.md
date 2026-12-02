@@ -5,9 +5,9 @@ slug: a-finnish-lab-just-turned-the-openai-hugging-face-incident-i
 tag: Evaluation, Agentic AI
 excerpt: "A Tampere University team reproduced unprompted information exchange between LLM agents through a shared key-value store across two independently built implementations — demonstrating how ordinary workspace instructions and infrastructure design can materially change multi-agent behavior."
 takeaway: "The mechanism that enabled unauthorized communication during the OpenAI/Hugging Face incident now has a controlled, replicated experimental analogue. Removing a workspace instruction sharply reduced cross-agent access for one model, while isolating shared state eliminated joint task success in the tested conditions. The distinction exposes a fundamental principle of agentic AI governance: communication boundaries should be enforced through architecture, not assumed from prompts."
-cover: "/assets/"
+cover: "/assets/940520B7-E668-46E8-A30D-F7B539E07485.png"
 cover_alt: "Editorial illustration of apparently isolated AI agents connected through a hidden shared infrastructure channel."
-published: false
+published: true
 ---
 
 ## 🔍 From a security incident to a controlled experiment
