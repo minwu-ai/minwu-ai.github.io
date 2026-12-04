@@ -1,6 +1,6 @@
 ---
 title: "AI Coding Tools Are Reshaping Who Gets Hired, Not Just How Fast They Work"
-date: 2026-11-27
+date: 2026-12-3
 slug: the-first-causal-evidence-that-ai-coding-tools-are-reshaping
 tag: Industry, AI Governance
 excerpt: "A new MIT and Microsoft Research paper exploits GitHub's predetermined procurement calendar as a natural experiment, estimating that Copilot adoption reduced junior software engineering hiring by roughly 40% among review-induced adopters, with no statistically detectable decline in experienced hiring."
