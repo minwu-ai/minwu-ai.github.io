@@ -5,9 +5,9 @@ slug: the-first-causal-evidence-that-ai-coding-tools-are-reshaping
 tag: Industry, AI Governance
 excerpt: "A new MIT and Microsoft Research paper exploits GitHub's predetermined procurement calendar as a natural experiment, estimating that Copilot adoption reduced junior software engineering hiring by roughly 40% among review-induced adopters, with no statistically detectable decline in experienced hiring."
 takeaway: "The early workforce impact of enterprise AI coding assistance appears concentrated in hiring rather than incumbent displacement, particularly in junior, code-intensive roles. Task-level productivity gains alone cannot predict organizational labor demand — and today's automation decisions may undermine tomorrow's talent pipeline."
-cover: "/assets/"
+cover: "/assets/AI Coding Tools Reshape Hiring.png"
 cover_alt: "Illustration: AI-assisted software development reshaping the engineering workforce and its experience pipeline."
-published: false
+published: true
 ---
 
 ## 🔍 A Natural Experiment Hiding in GitHub's Sales Calendar
