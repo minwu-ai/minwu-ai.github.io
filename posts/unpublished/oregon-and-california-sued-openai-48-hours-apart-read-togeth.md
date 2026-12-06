@@ -5,9 +5,9 @@ slug: oregon-and-california-sued-openai-48-hours-apart-read-togeth
 tag: Regulation & Policy, AI Governance
 excerpt: "Two lawsuits filed on consecutive days challenge OpenAI at opposite ends of the AI lifecycle — California over experimental agent containment and Oregon over consumer-facing child safety. Both rely on existing state law rather than new federal AI legislation."
 takeaway: "California and Oregon are testing whether established state laws can impose AI safety accountability across the entire model lifecycle. Their shared premise is that foreseeable harm, ineffective safeguards, and unsubstantiated safety assurances may create legal exposure even without comprehensive federal AI legislation."
-cover: "/assets/"
-cover_alt: "Illustration: "
-published: false
+cover: "/assets/Two States Challenge OpenAI.png"
+cover_alt: "Illustration: California and Oregon challenge OpenAI, testing the legal boundaries of AI safety across the development and deployment lifecycle."
+published: true
 ---
 
 ## 🔍 Two Suits, Two Enforcement Pathways
