@@ -175,4 +175,4 @@ For AI developers and governance professionals, the implication is particularly 
 
 A safety framework describes what an organization intends to control. Independent validation determines whether those controls are capable of working. Operating evidence demonstrates whether they actually worked.
 
-**The distance between those three things may increasingly become a source of legal exposure.**
+>**The distance between those three things may increasingly become a source of legal exposure.**
