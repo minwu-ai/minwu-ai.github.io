@@ -1,6 +1,6 @@
 ---
 title: "Thanksgiving on the Road: Southern Charm and the Journey Home — Part II"
-date: 2026-12-07
+date: 2026-12-05
 slug: thanksgiving-on-the-road-southern-charm-journey-home-part-2
 tag: Life
 excerpt: "The journey home through Beaufort, the Carolina Sandhills, and Virginia wine country — discovering the historic towns, Southern hospitality, and quieter pleasures of traveling through the American South."
