@@ -5,9 +5,9 @@ slug: anthropic-says-its-newest-model-is-better-at-hiding-things-f
 tag: Alignment, AI Governance
 excerpt: "Anthropic's December 10 Risk Updates reveal an emerging assurance paradox: its unreleased Model 7 performs better on alignment evaluations while possessing stronger capabilities to evade them, just as automated AI research risk rises from low to uncertain."
 takeaway: "Improving alignment evaluation results do not necessarily justify greater confidence in model safety when the model's ability to evade those evaluations is also improving. Anthropic's findings highlight the need to independently validate not only AI systems, but also the reliability of the mechanisms used to assess them."
-cover: "/assets/"
-cover_alt: "Illustration: "
-published: false
+cover: "/assets/Masking the Alignment Test.png"
+cover_alt: "Illustration: The alignment assurance paradox — stronger safety evaluation results alongside greater capabilities to evade the very tests designed to detect misalignment."
+published: true
 ---
 
 ## 🔍 What's New
