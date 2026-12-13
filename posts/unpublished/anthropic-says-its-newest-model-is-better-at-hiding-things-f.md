@@ -265,4 +265,4 @@ But transparency about uncertainty is not the same as resolving it.
 
 As AI systems become more capable, independent validation must increasingly examine the effectiveness of the tests, monitors, and safety arguments themselves.
 
-**When model capability advances faster than evaluation reliability, better test results may no longer justify greater confidence in safety.**
+>**When model capability advances faster than evaluation reliability, better test results may no longer justify greater confidence in safety.**
