@@ -14,6 +14,10 @@ earlier LinkedIn post), and a suggested image to attach -- one already
 embedded in the post body, never the post's own cover art (readers would
 have already seen that as the link preview).
 
+The draft text itself is posted as the issue's first comment rather than in
+the issue body, because only comment notifications carry their text into the
+notification email (see add_comment).
+
 Each issue also gets a `linkedin-draft` label, so it's easy to filter to
 regardless of how email delivers it.
 
@@ -188,6 +192,20 @@ def open_issue(title, body, labels=None):
     return _api_request("issues", payload)
 
 
+def add_comment(number, body):
+    """Post the draft as a comment, not just in the issue body.
+
+    GitHub sends ONE notification per event, and because open_issue() assigns
+    the issue in the same call, the notification you get is the terse
+    "you were assigned" notice -- a link and nothing else. The issue body never
+    reaches your inbox. A comment notification, by contrast, always carries the
+    comment text in full, so posting the draft as the first comment is what
+    actually puts the post in the email. Do not "simplify" this back into the
+    issue body.
+    """
+    return _api_request(f"issues/{number}/comments", {"body": body})
+
+
 def load_state():
     state = json.loads(STATE_PATH.read_text())
     # Back-compat: the original state file was a bare list of slugs.
@@ -255,14 +273,16 @@ def main():
         notes_md = ("\n" + "\n\n".join(notes) + "\n") if notes else ""
         body_md = (
             f"**Post:** [{title}]({SITE_URL}/{slug}/)\n\n"
-            f"Draft below ({word_count} words) — edit as needed, then post it to LinkedIn "
-            "yourself. Close this issue once you're done with it (posted or skipped)."
-            f"{notes_md}\n"
-            "---\n\n"
-            f"{text}\n\n"
-            "---\n"
+            f"The {word_count}-word LinkedIn draft is in the first comment below, on "
+            "its own so it arrives in full by email and copies cleanly — edit as "
+            "needed, then post it to LinkedIn yourself. Close this issue once you're "
+            "done with it (posted or skipped)."
+            f"{notes_md}"
         )
         issue = open_issue(issue_title, body_md, labels=["linkedin-draft"])
+        # The draft goes in a comment so the notification email carries it. See
+        # add_comment() for why the issue body alone is not enough.
+        add_comment(issue["number"], text)
         print(f"Opened #{issue['number']}: {issue['html_url']} ({word_count} words)")
         state[slug] = {"date": post["date"], "issue_url": issue["html_url"]}
 
