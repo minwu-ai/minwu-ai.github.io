@@ -5,9 +5,9 @@ slug: jailbreak-scores-can-rise-without-a-stronger-attack-a-100-pa
 tag: Evaluation, AI Safety
 excerpt: "A December 2026 systematization of 100 jailbreak evaluation papers demonstrates how incomplete scoring criteria and unreliable judgments can inflate attack success measurements without increasing substantive harmful assistance — even when established evaluators are used."
 takeaway: "Reported jailbreak success rates reflect both attack effectiveness and evaluator behavior. Without independently validated scoring criteria, robustness testing, and evidence-linked judgments, improvements in measured attack success may reflect measurement artifacts rather than genuine increases in harmful assistance."
-cover: "/assets/"
-cover_alt: "Illustration: "
-published: false
+cover: "/assets/Measuring Jailbreaks, Weighing Real Harm.png"
+cover_alt: "Illustration: The measurement trap — higher jailbreak success scores may reflect flaws in the evaluator rather than genuinely stronger attacks."
+published: true
 ---
 
 ## 🔍 A Familiar Problem, Now Systematized
