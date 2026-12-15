@@ -279,4 +279,4 @@ Attack success rate is useful, but its interpretation depends on the validity, r
 
 The same principle discussed in this site's earlier article on Anthropic's alignment evaluations applies here: independent validation must extend beyond the system under assessment to the mechanisms used to assess it.
 
-**A jailbreak benchmark does not simply measure an attack. It measures an attack through an evaluator. Unless the evaluator itself has been validated, changes in the reported score cannot reliably be attributed to changes in the underlying attack or defense.**
+>**A jailbreak benchmark does not simply measure an attack. It measures an attack through an evaluator. Unless the evaluator itself has been validated, changes in the reported score cannot reliably be attributed to changes in the underlying attack or defense.**
