@@ -52,31 +52,20 @@ MODEL = "claude-sonnet-5"
 # structured output within a fixed budget, not reasoning, so thinking is off.
 THINKING = {"type": "disabled"}
 
-# Drafts per weekday (Monday is 0). AI topics run Mon/Wed/Fri only; Tue, Thu
-# and Sun draft nothing. Fewer, better-reviewed drafts beat a queue that grows
-# faster than it can be read, and it trims API spend.
-# Saturday's 'History & People' post is a separate path (run_history) and is
-# unaffected by this table.
-DAILY_COUNTS = {0: 2, 2: 2, 4: 2}                  # Mon, Wed, Fri
-DEFAULT_COUNT = 2
-
-# Temporary throttle: the unpublished backlog grew to 81 drafts by
-# 2026-10-24, so production is cut to 1/day through 2026-11-06 to let review
-# catch up without the queue growing underneath it. Self-reverts on
-# 2026-11-07 -- no follow-up action needed. Safe to delete this block (and
-# the throttled branch below) early if the backlog clears sooner.
-THROTTLE_UNTIL = datetime.date(2026, 11, 7)
-THROTTLED_COUNTS = {0: 1, 2: 1, 4: 1}              # Mon, Wed, Fri
+# Drafts per weekday (Monday is 0). AI topics run Tue/Thu only, one draft
+# each; Mon, Wed, Fri and Sun draft nothing. Fewer, better-reviewed drafts
+# beat a queue that grows faster than it can be read, and it trims API spend.
+# Saturday's 'History & People' post is a separate path (run_history), which
+# always drafts exactly one and is unaffected by this table.
+DAILY_COUNTS = {1: 1, 3: 1}                        # Tue, Thu
 
 
 def drafts_for_today():
     """Default number of drafts for today, unless --count overrides it."""
-    today = datetime.date.today()
-    counts = THROTTLED_COUNTS if today < THROTTLE_UNTIL else DAILY_COUNTS
     # A weekday missing from the table is a no-draft day, so the fallback is 0
-    # rather than DEFAULT_COUNT -- otherwise dropping Tue/Thu from the table
-    # would silently give them the default instead of skipping them.
-    return counts.get(today.weekday(), 0)
+    # rather than a default count -- otherwise dropping a weekday from the
+    # table would silently give it a default instead of skipping it.
+    return DAILY_COUNTS.get(datetime.date.today().weekday(), 0)
 
 POSTS_DIR = os.path.join(os.path.dirname(__file__), "posts")
 
