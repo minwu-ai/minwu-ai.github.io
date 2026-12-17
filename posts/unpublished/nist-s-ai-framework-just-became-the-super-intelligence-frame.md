@@ -1,13 +1,13 @@
 ---
 title: "NIST's AI Framework Is Becoming the 'Super Intelligence' Framework. The Agentic AI Gap Is the Part That Matters."
-date: 2026-12-11
+date: 2026-12-16
 slug: nist-s-ai-framework-just-became-the-super-intelligence-frame
 tag: Regulation & Policy, Agentic AI
 excerpt: "NIST's December 9 draft preserves the architecture of its flagship AI risk framework under a federally mandated new name. It recognizes agentic AI risks but stops short of translating them into explicit outcomes within its 72 Core subcategories."
 takeaway: "The Super Intelligence rename does not establish a new technical capability threshold. The more consequential issue is that NIST recognizes agentic AI risks without fully integrating agent-specific outcomes into its framework's Core, leaving organizations responsible for translating general principles into testable controls and independently validated safeguards."
-cover: "/assets/"
-cover_alt: "Illustration: "
-published: false
+cover: "/assets/AI Governance_ Choosing the Right Path.png"
+cover_alt: "Illustration: NIST’s evolving AI risk framework — recognizing agentic AI risks is only the first step toward effective controls and independent validation."
+published: true
 ---
 
 ## 🔍 What Actually Happened
