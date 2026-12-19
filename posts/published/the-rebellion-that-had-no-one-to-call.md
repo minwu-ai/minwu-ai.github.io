@@ -1,13 +1,14 @@
 ---
 title: "The Rebellion That Had No One to Call"
-date: 2026-12-05
+date: 2026-12-19
 slug: the-rebellion-that-had-no-one-to-call
 tag: History & People
 excerpt: "In the winter of 1786–87, the United States struggled to defend its own federal arsenal, while Massachusetts turned to wealthy Boston merchants to finance an emergency military response. A constitutional weakness that had long been debated suddenly became impossible to ignore."
 takeaway: "Institutions rarely redesign themselves on the strength of argument alone. They do so when failure changes the cost of preserving the status quo. But every redesign redistributes risk: the safeguards against yesterday's failure can become the vulnerabilities of tomorrow."
-cover: "/assets/"
-cover_alt: "Illustration: "
-published: false
+cover: "/assets/winter-tensions-at-springfield-arsenal.png"
+cover_fit: full
+cover_alt: "Illustration: Ragged farmers and uniformed militia face each other across the snow at the Springfield arsenal, January 1787 — a confrontation the federal government had the authority to join but not the money."
+published: true
 ---
 
 In January 1787, the federal arsenal at Springfield, Massachusetts, became the focal point of an armed rebellion led by Daniel Shays, a former Continental Army captain.
@@ -27,6 +28,11 @@ The trouble started with debt.
 Massachusetts farmers, many of them Revolutionary War veterans inadequately compensated for their service, were being squeezed by a state government trying to retire its own war debt through heavy taxation and strict debt collection.
 
 [Daniel Shays himself resigned from the Continental Army in 1780 with his military pay in arrears](https://shaysrebellion.stcc.edu/shaysapp/person3a7c.html?shortName=daniel_shays). Like many former soldiers, he found himself struggling financially in the country he had helped create.
+
+<figure class="full">
+  <img src="/assets/daniel-shays-and-job-shattuck.jpg" alt="A worn page from a 1787 almanac showing a crude woodcut of two men in tricorn hats holding swords, labelled General Daniel Shays and Colonel Job Shattuck, above columns of eighteenth-century type.">
+  <figcaption>"Gen. Daniel Shays. Col. Job Shattuck," from <em>Bickerstaff's Boston Almanack</em> for 1787. This is the only contemporary likeness of Shays that survives — and it was made by his opponents, printed above a sneering verse and an account of his "Remarkable Transactions." The men who would decide what the rebellion meant were working from portraits like this one.</figcaption>
+</figure>
 
 By 1786, farmers faced property seizures and imprisonment for debt. Petitions to the legislature in Boston produced little meaningful relief.
 
@@ -58,15 +64,24 @@ George Washington, retired at Mount Vernon, watched the deteriorating situation 
 
 In his [letter to James Madison on November 5](https://teachingamericanhistory.org/document/letter-to-james-madison-4/), he questioned whether life, liberty, and property could be secure without a government capable of maintaining order.
 
+Washington was three hundred miles from the fighting, and what he knew of western Massachusetts arrived by letter. His most insistent correspondent was Henry Knox, the Secretary at War, who wrote on [October 23, 1786](https://founders.archives.gov/documents/Washington/04-04-02-0274) that the insurgents could assemble "a body of 12 or 15,000 desperate and unprincipled men," and dismissed their grievance outright: "The people who are the insurgents have never paid any, or but very little taxes." Neither claim survives scrutiny. The force that reached Springfield was closer to 1,500.
+
+By December, Knox had revised himself. [Writing again on the 17th](https://founders.archives.gov/documents/Washington/04-04-02-0396), he allowed that the insurgents were widely — and correctly — supposed to be "a class of people who are in a considerable degree oppressed by that government," and that the legislature had "stretched the powers of direct taxation far, perhaps too much." The concession arrived after the alarm had already done its work.
+
+<figure class="full">
+  <img src="/assets/henry-knox-letter-to-george-washington.jpeg" alt="A handwritten letter in brown ink on aged paper, dated New York, 17 December 1786, addressed at the foot to His Excellency General Washington.">
+  <figcaption>Henry Knox to George Washington, New York, 17 December 1786. Having told Washington in October that taxes were not the real cause, Knox concedes here that the legislature "have stretched the powers of direct taxation far, perhaps too much" — then relocates the fault to the structure of government itself. Library of Congress.</figcaption>
+</figure>
+
 Washington remained reluctant to attend the proposed Constitutional Convention even in early February 1787. But the unfolding crisis reinforced his conviction that the existing system was inadequate. He eventually went to Philadelphia.
 
-Madison interpreted the rebellion as evidence of a deeper institutional problem. In his April 1787 memorandum, [*Vices of the Political System of the United States*](https://www.shaysrebellion.stcc.edu/shaysapp/person2b46.html?shortName=james_madison), he catalogued the weaknesses of the Confederation and what he regarded as the excesses of state legislatures.
+Madison interpreted the rebellion as evidence of a deeper institutional problem. In his April 1787 memorandum, [*Vices of the Political System of the United States*](https://founders.archives.gov/documents/Madison/01-09-02-0187), he catalogued the weaknesses of the Confederation and what he regarded as the excesses of state legislatures.
 
 Shays' Rebellion did not invent the argument for constitutional reform.
 
 **It changed the cost of ignoring it.**
 
-On February 21, 1787, [Congress formally authorized the Philadelphia Convention](https://prologue.blogs.archives.gov/2012/05/14/no-quorum-no-constitution/). By September, the delegates had produced not merely a revision of the Articles, but an entirely new constitutional system.
+On February 21, 1787, [Congress formally authorized the Philadelphia Convention](https://prologue.blogs.archives.gov/2012/05/14/no-quorum-no-constitution/). By September, the delegates had produced not merely a revision of the Articles, but an entirely new constitutional system — though [making that system workable took several more years of bargaining](/the-dinner-that-bought-the-constitution-time/).
 
 ## ⚖️ Solving Yesterday's Problem
 
@@ -143,6 +158,8 @@ flowchart TD
 Each stage represents an attempt to address a vulnerability exposed by an earlier institutional arrangement.
 
 The Constitution strengthened the national government. The subsequent ratification debates revealed fears about that government's potential abuses. The adoption of the [Bill of Rights in 1791](https://www.archives.gov/founding-docs/bill-of-rights-transcript) introduced further constraints.
+
+The pattern is not confined to constitutions. [New York City's 1975 near-bankruptcy produced a fiscal oversight board that long outlived the emergency justifying it](/new-york-city-got-its-checkbook-back-in-1986-the-watchdog-never-left/), and [Athenian ostracism shows how a mechanism built against one danger quietly reshapes the incentives of everyone living under it](/the-mechanism-that-ate-itself-how-athens-abolished-its-own-a/).
 
 This does not necessarily mean the Constitution was an overcorrection. It means that correcting one institutional weakness introduced a different set of risks that required additional safeguards.
 
