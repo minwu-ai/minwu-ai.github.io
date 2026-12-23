@@ -1,13 +1,13 @@
 ---
 title: "Some of Your Agent's Controls May Have Expired With the Model Upgrade"
-date: 2026-12-22
+date: 2026-12-21
 slug: some-of-your-agents-controls-expired-with-the-model-upgrade
 tag: Agentic AI, AI Governance
 excerpt: "Anthropic's agent-harness experiments show that excessive scaffolding can increase costs by 11% to 89%, while a poorly calibrated resource signal can severely degrade task completion. The governance challenge is determining which controls remain necessary as models evolve."
 takeaway: "Capability-compensating controls are model-dependent, while security and authorization objectives persist across model generations. Model upgrades should trigger reassessment of control effectiveness, recalibration of settings, and retirement of redundant scaffolding only when independent validation supports the change."
-cover: "/assets/"
-cover_alt: "Illustration: "
-published: false
+cover: "/assets/Agent Control Debt.png"
+cover_alt: "Illustration: Agent Control Debt — a modern AI engine constrained by outdated scaffolding, while its essential safety boundaries remain intact."
+published: true
 ---
 
 The most instructive number in Anthropic's new agent-harness playbook comes from a constraint that enforced nothing at all.
