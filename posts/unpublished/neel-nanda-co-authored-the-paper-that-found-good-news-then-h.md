@@ -1,6 +1,6 @@
 ---
 title: "METR Found AI Monitors Were Keeping Pace. Three Days Later, Neel Nanda Warned That Time Was Running Out."
-date: 2026-12-24
+date: 2026-12-26
 slug: neel-nanda-co-authored-the-paper-that-found-good-news-then-h
 tag: Alignment, AI Safety
 excerpt: "METR's December 15 study found that AI monitors appeared to keep pace with agents' concealment capabilities through Opus 5. Three days later, departing Google DeepMind interpretability lead Neel Nanda warned that chain-of-thought monitoring could lose its reliability within six to 12 months. Both findings can be true."
