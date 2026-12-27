@@ -5,7 +5,7 @@ slug: neel-nanda-co-authored-the-paper-that-found-good-news-then-h
 tag: Alignment, AI Safety
 excerpt: "METR's December 15 study found that AI monitors appeared to keep pace with agents' concealment capabilities through Opus 5. Three days later, departing Google DeepMind interpretability lead Neel Nanda warned that chain-of-thought monitoring could lose its reliability within six to 12 months. Both findings can be true."
 takeaway: "METR's encouraging empirical findings and Neel Nanda's warning address different layers of AI oversight. Together, they expose the limits of treating today's monitoring effectiveness as tomorrow's safety assurance — particularly when rare behaviors, spontaneous deception, correlated failures, and changing model capabilities remain insufficiently evaluated."
-cover: "/assets/"
+cover: "/assets/9BE1EDA8-26F3-4D50-866C-9EB427C8C26C.png"
 cover_alt: "Editorial illustration of an AI monitoring system racing against the advancing capabilities of frontier AI models."
 published: false
 ---
