@@ -1,13 +1,14 @@
 ---
 title: "The Corpse That Made Sicily Look Like a Decoy"
-date: 2026-12-12
+date: 2026-12-29
 slug: the-corpse-that-made-sicily-look-like-a-decoy
 tag: History & People
 excerpt: "In 1943, British intelligence invented a Royal Marine officer, planted misleading documents on his body, and persuaded the German high command to question one of the most obvious Allied invasion targets: Sicily."
 takeaway: "The most powerful deception does not simply introduce false information. It changes the framework through which genuine information is interpreted. Once that framework is accepted, even accurate evidence can reinforce a false conclusion."
-cover: "/assets/"
-cover_alt: "Illustration: "
-published: false
+cover: "/assets/the-dispatch-case-at-dawn.png"
+cover_fit: full
+cover_alt: "Illustration: Spanish fishermen find a body and its dispatch case drifting off Huelva at dawn, 30 April 1943 — a deception built to be discovered."
+published: true
 ---
 
 On April 30, 1943, a fisherman off the coast of Huelva, in southern Spain, discovered the body of a man wearing a British military uniform.
@@ -34,6 +35,11 @@ Montagu and Cholmondeley invented a personal history for their fictional officer
 
 He was not merely a name in a classified document. He appeared to be someone who had lived.
 
+<figure>
+  <img src="/assets/jean-leslie-pam-photograph.jpg" alt="A black-and-white snapshot of a young woman in a swimsuit standing by open water, holding a towel, smiling at the camera in windy weather.">
+  <figcaption>The photograph of "Pam" carried in Major Martin's pocket. The woman is Jean Leslie, an MI5 clerk. It persuades precisely because it is an unremarkable holiday snapshot rather than a portrait — the kind of picture a man would actually be carrying.</figcaption>
+</figure>
+
 The most important material, however, was the military correspondence. A letter from Lieutenant General Sir Archibald Nye, Vice Chief of the Imperial General Staff, to General Sir Harold Alexander suggested that Greece was a principal Allied objective and that Sicily would serve as a diversion.
 
 A separate letter from Lord Louis Mountbatten helped reinforce the suggestion that Sardinia was another intended target.
@@ -53,6 +59,11 @@ Mincemeat subsequently became part of Operation Barclay, a much broader Allied s
 The German leadership already regarded the Balkans as vulnerable. The region was strategically and economically important to Germany.
 
 Mincemeat did not create that concern. It reinforced it.
+
+<figure>
+  <img src="/assets/cholmondeley-and-montagu.jpg" alt="A black-and-white photograph of two uniformed officers standing beside a canvas-sided military van on a country road, one wearing glasses.">
+  <figcaption>Charles Cholmondeley and Ewen Montagu with the van used during the operation. Their drop site was chosen with equal care: Huelva had an unusually capable Abwehr agent, Adolf Clauss, because the deception only worked if a competent professional uncovered it himself.</figcaption>
+</figure>
 
 The wider deception campaign presented multiple apparently supporting indications of alternative Allied objectives. The newly discovered documents appeared to provide especially valuable confirmation.
 
@@ -76,11 +87,18 @@ The false narrative could accommodate evidence that would otherwise have contrad
 
 Evidence from intercepted German communications indicated that the deception had reached the German high command and was influencing its assessment of Allied intentions.
 
+The clearest documentary trace comes from Grand Admiral Karl Dönitz, who met Hitler on 14 May 1943 and recorded the outcome afterwards. Referring to the recovered papers as the "Anglo-Saxon order," he noted that [the Führer disagreed with Mussolini that Sicily was the likely target, and believed the captured order confirmed the attacks would fall "mainly against Sardinia and the Peloponnesus."](https://en.wikipedia.org/wiki/Operation_Mincemeat) Hitler ordered the experienced 1st Panzer Division transferred from France to Salonika — an instruction British codebreakers intercepted a week later.
+
 Germany devoted substantial military resources to Greece, Sardinia, and the wider Balkan region.
 
 A [U.S. Army historical study](https://www.govinfo.gov/content/pkg/GOVPUB-D110-PURL-gpo115577/pdf/GOVPUB-D110-PURL-gpo115577.pdf) documents how the broader Allied deception campaign contributed to the misallocation of increasingly scarce German forces.
 
 When Operation Husky, the Allied invasion of Sicily, began in July 1943, German preparations had been dispersed across several potential targets.
+
+<figure>
+  <img src="/assets/operation-husky-sicily-landing.jpg" alt="American troops crowded into a landing craft, rifles upright and helmets marked U.S.N., heading toward a distant shoreline.">
+  <figcaption>Allied troops approaching the Sicilian shore during Operation Husky, July 1943. Intercepts showed that even four hours after the landings began, twenty-one aircraft left Sicily — to reinforce Sardinia.</figcaption>
+</figure>
 
 The results, however, should not be exaggerated.
 
@@ -98,7 +116,7 @@ An intelligence operation does not need to convince everyone to succeed. Sometim
 
 ## 🔐 Two Sides of the Intelligence Problem
 
-In [The Secret That Had to Be Wasted on Purpose](https://minwu-ai.github.io/the-secret-that-had-to-be-wasted-on-purpose/), I examined the dilemma Britain faced after breaking Germany's Enigma communications.
+In [The Secret That Had to Be Wasted on Purpose](/the-secret-that-had-to-be-wasted-on-purpose/), I examined the dilemma Britain faced after breaking Germany's Enigma communications.
 
 The British possessed genuine intelligence but had to conceal the extent of their knowledge to preserve the information advantage.
 
